@@ -6,7 +6,7 @@ ServerApp exposes the first InventoryHub Minimal API endpoint. Product data is s
 
 | Method | Path | Success | Response |
 | --- | --- | --- | --- |
-| `GET` | `/api/products` | `200 OK` | JSON array of products |
+| `GET` | `/api/productlist` | `200 OK` | JSON array of products |
 
 Each product contains:
 
@@ -41,7 +41,7 @@ Those values match the ClientApp launch profiles. Other origins do not receive a
 
 ## Implementation notes
 
-- The endpoint is mapped with `MapGet("/api/products", ...)`.
+- The endpoint is mapped with `MapGet(ApiRoutes.ProductList, ...)`, where `ApiRoutes.ProductList` is `/api/productlist`.
 - A successful response uses `Results.Ok(products)`, which returns HTTP 200 and `application/json`.
 - Unknown routes return HTTP 404.
 - HTTPS redirection remains enabled, so HTTP requests to port 5200 redirect to HTTPS.
@@ -58,16 +58,16 @@ dotnet run --project ServerApp --launch-profile https
 Then request the product list:
 
 ```powershell
-curl.exe -k https://localhost:7200/api/products
+curl.exe -k https://localhost:7200/api/productlist
 ```
 
 ## Testing results
 
-ServerApp was started independently with the HTTPS launch profile and tested on 27 December 2026.
+ServerApp was started independently with the HTTPS launch profile and tested on 27 December 2026. The original tests used `/api/products`. Activity 2 moved the working endpoint to `/api/productlist`.
 
 | Check | Result |
 | --- | --- |
-| `GET https://localhost:7200/api/products` | `200 OK` |
+| `GET https://localhost:7200/api/productlist` | `200 OK` |
 | `Content-Type` | `application/json; charset=utf-8` |
 | Response body | `[{"id":1,"name":"Laptop","price":1200.50,"stock":25},{"id":2,"name":"Headphones","price":50.00,"stock":100}]` |
 | JSON parse | Succeeded; array length 2 |

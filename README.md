@@ -72,9 +72,9 @@ ServerApp:
 dotnet run --project ServerApp --launch-profile https
 ```
 
-The product list is available at https://localhost:7200/api/products. See [docs/01-Backend-API.md](docs/01-Backend-API.md).
+The product list is available at https://localhost:7200/api/productlist. See [docs/01-Backend-API.md](docs/01-Backend-API.md).
 
-With both applications running, open https://localhost:7201/fetchproducts to view the inventory retrieved from the API. See [docs/02-Frontend-Integration.md](docs/02-Frontend-Integration.md).
+With both applications running, open https://localhost:7201/fetchproducts to view the inventory retrieved from the API. See [docs/02-Frontend-Integration.md](docs/02-Frontend-Integration.md) and [docs/03-Integration-Debugging.md](docs/03-Integration-Debugging.md).
 
 HTTP-only profiles are also available: `--launch-profile http`.
 
@@ -83,7 +83,7 @@ HTTP-only profiles are also available: `--launch-profile http`.
 - Independent ClientApp and ServerApp projects
 - Shared solution file
 - Predictable local URLs
-- In-memory `GET /api/products` endpoint
+- In-memory `GET /api/productlist` endpoint
 - CORS for the configured ClientApp development origins
 - ClientApp product listing at `/fetchproducts`
 

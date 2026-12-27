@@ -5,7 +5,7 @@ Accept: application/json
 
 ###
 
-GET {{ServerApp_HostAddress}}/api/products
+GET {{ServerApp_HostAddress}}/api/productlist
 Accept: application/json
 
 ###

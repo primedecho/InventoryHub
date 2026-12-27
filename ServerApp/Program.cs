@@ -1,3 +1,4 @@
+using ServerApp;
 using ServerApp.Models;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -39,7 +40,7 @@ Product[] products =
     new(2, "Headphones", 50.00m, 100)
 ];
 
-app.MapGet("/api/products", () => Results.Ok(products))
+app.MapGet(ApiRoutes.ProductList, () => Results.Ok(products))
     .WithName("GetProducts")
     .Produces<Product[]>(StatusCodes.Status200OK);
 

@@ -38,7 +38,7 @@ dotnet run --project ClientApp --launch-profile http
 dotnet run --project ServerApp --launch-profile http
 ```
 
-The ServerApp product endpoint is available at http://localhost:5200/api/products and https://localhost:7200/api/products.
+The ServerApp product endpoint is available at http://localhost:5200/api/productlist and https://localhost:7200/api/productlist.
 
 ## Build
 

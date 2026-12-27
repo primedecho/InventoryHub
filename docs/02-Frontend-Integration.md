@@ -9,7 +9,7 @@ Browser
   └── ClientApp (/fetchproducts)
         ├── Reads ApiBaseUrl from wwwroot/appsettings.json
         ├── Creates the named InventoryApi HttpClient
-        ├── GET https://localhost:7200/api/products
+        ├── GET https://localhost:7200/api/productlist
         ├── Deserializes JSON into Product[]
         └── Renders name, price, and stock
               ▲
@@ -32,7 +32,8 @@ The API base URL comes from application settings:
 
 ```json
 {
-  "ApiBaseUrl": "https://localhost:7200"
+  "ApiBaseUrl": "https://localhost:7200",
+  "ProductListRoute": "api/productlist"
 }
 ```
 
@@ -45,7 +46,7 @@ That value is stored in `ClientApp/wwwroot/appsettings.json` and `ClientApp/wwwr
 `OnInitializedAsync` runs when the page is first created. The method is asynchronous, so the UI can show a loading message while the HTTP call is in progress:
 
 ```csharp
-using var response = await httpClient.GetAsync("api/products");
+using var response = await httpClient.GetAsync(productListRoute);
 ```
 
 `await` yields until ServerApp responds, the request fails, or the timeout expires.
@@ -99,7 +100,7 @@ Both applications were started together with the HTTPS launch profiles on 27 Dec
 | Check | Result |
 | --- | --- |
 | Products navigation link | Opened `/fetchproducts` |
-| API request | ClientApp called `GET https://localhost:7200/api/products` |
+| API request | ClientApp called `GET https://localhost:7200/api/productlist` |
 | Displayed products | Laptop, price 1200.50, stock 25; Headphones, price 50.00, stock 100 |
 | ServerApp stopped | Products page showed the unavailable-server message |
 | ServerApp restarted | Product table loaded again |

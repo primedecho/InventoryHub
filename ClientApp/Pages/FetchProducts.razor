@@ -1,5 +1,6 @@
 @page "/fetchproducts"
 @inject IHttpClientFactory HttpClientFactory
+@inject IConfiguration Configuration
 
 <PageTitle>Products</PageTitle>
 
@@ -49,6 +50,11 @@ else
 }
 
 @code {
+    private static readonly JsonSerializerOptions JsonOptions = new(JsonSerializerDefaults.Web)
+    {
+        PropertyNameCaseInsensitive = true
+    };
+
     private Product[]? products;
     private bool isLoading = true;
     private string? errorMessage;
@@ -56,10 +62,18 @@ else
     protected override async Task OnInitializedAsync()
     {
         var httpClient = HttpClientFactory.CreateClient("InventoryApi");
+        var productListRoute = Configuration["ProductListRoute"];
+
+        if (string.IsNullOrWhiteSpace(productListRoute))
+        {
+            errorMessage = "The product API route is missing from application settings.";
+            isLoading = false;
+            return;
+        }
 
         try
         {
-            using var response = await httpClient.GetAsync("api/products");
+            using var response = await httpClient.GetAsync(productListRoute);
 
             if (!response.IsSuccessStatusCode)
             {
@@ -67,7 +81,12 @@ else
                 return;
             }
 
-            products = await response.Content.ReadFromJsonAsync<Product[]>();
+            products = await response.Content.ReadFromJsonAsync<Product[]>(JsonOptions);
+
+            if (products is null)
+            {
+                errorMessage = "The product API returned data that could not be read.";
+            }
         }
         catch (TaskCanceledException)
         {
@@ -78,6 +97,10 @@ else
             errorMessage = "The product API is unavailable. Make sure ServerApp is running and try again.";
         }
         catch (JsonException)
+        {
+            errorMessage = "The product API returned data that could not be read.";
+        }
+        catch (NotSupportedException)
         {
             errorMessage = "The product API returned data that could not be read.";
         }
