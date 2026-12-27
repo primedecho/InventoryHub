@@ -1,6 +1,6 @@
 # InventoryHub
 
-InventoryHub is a full-stack .NET application with a Blazor WebAssembly client and an ASP.NET Core Minimal API server. The server currently exposes an in-memory product list. Client-to-API integration is not implemented yet.
+InventoryHub is a full-stack .NET application with a Blazor WebAssembly client and an ASP.NET Core Minimal API server. The client loads product data from the server API and displays it on the Products page.
 
 ## Solution contents
 
@@ -74,6 +74,8 @@ dotnet run --project ServerApp --launch-profile https
 
 The product list is available at https://localhost:7200/api/products. See [docs/01-Backend-API.md](docs/01-Backend-API.md).
 
+With both applications running, open https://localhost:7201/fetchproducts to view the inventory retrieved from the API. See [docs/02-Frontend-Integration.md](docs/02-Frontend-Integration.md).
+
 HTTP-only profiles are also available: `--launch-profile http`.
 
 ## Current scope
@@ -83,5 +85,6 @@ HTTP-only profiles are also available: `--launch-profile http`.
 - Predictable local URLs
 - In-memory `GET /api/products` endpoint
 - CORS for the configured ClientApp development origins
+- ClientApp product listing at `/fetchproducts`
 
-Persistence, additional product operations, and ClientApp-to-ServerApp API calls will be added in later stages.
+Persistence, additional product operations, and caching will be added in later stages.

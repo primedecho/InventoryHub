@@ -1,6 +1,6 @@
 # Backend API
 
-ServerApp now exposes the first InventoryHub Minimal API endpoint. Product data is stored in memory. The ClientApp is not calling this API yet.
+ServerApp exposes the first InventoryHub Minimal API endpoint. Product data is stored in memory. ClientApp reads this endpoint from the Products page.
 
 ## Endpoint
 

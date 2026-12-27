@@ -1,0 +1,89 @@
+@page "/fetchproducts"
+@inject IHttpClientFactory HttpClientFactory
+
+<PageTitle>Products</PageTitle>
+
+<h1>Products</h1>
+
+<p>This page loads inventory data from the ServerApp product API.</p>
+
+@if (isLoading)
+{
+    <p role="status"><em>Loading products...</em></p>
+}
+else if (!string.IsNullOrWhiteSpace(errorMessage))
+{
+    <div class="alert alert-danger" role="alert">
+        @errorMessage
+    </div>
+}
+else if (products is null || products.Length == 0)
+{
+    <div class="alert alert-info" role="status">
+        No products are currently available.
+    </div>
+}
+else
+{
+    <div class="table-responsive" tabindex="0" role="region" aria-label="Product inventory">
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Price</th>
+                    <th>Stock</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var product in products)
+                {
+                    <tr>
+                        <td>@product.Name</td>
+                        <td>@product.Price.ToString("0.00")</td>
+                        <td>@product.Stock</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}
+
+@code {
+    private Product[]? products;
+    private bool isLoading = true;
+    private string? errorMessage;
+
+    protected override async Task OnInitializedAsync()
+    {
+        var httpClient = HttpClientFactory.CreateClient("InventoryApi");
+
+        try
+        {
+            using var response = await httpClient.GetAsync("api/products");
+
+            if (!response.IsSuccessStatusCode)
+            {
+                errorMessage = $"The product API returned an error ({(int)response.StatusCode}). Please try again later.";
+                return;
+            }
+
+            products = await response.Content.ReadFromJsonAsync<Product[]>();
+        }
+        catch (TaskCanceledException)
+        {
+            errorMessage = "The product request timed out. Please check your connection and try again.";
+        }
+        catch (HttpRequestException)
+        {
+            errorMessage = "The product API is unavailable. Make sure ServerApp is running and try again.";
+        }
+        catch (JsonException)
+        {
+            errorMessage = "The product API returned data that could not be read.";
+        }
+        finally
+        {
+            isLoading = false;
+        }
+    }
+}

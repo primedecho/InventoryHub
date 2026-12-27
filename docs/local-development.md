@@ -48,4 +48,4 @@ dotnet build ClientApp/ClientApp.csproj
 dotnet build ServerApp/ServerApp.csproj
 ```
 
-ClientApp and ServerApp are not integrated yet. Each application can be built and started without the other running.
+To load products in the browser, start both applications and open https://localhost:7201/fetchproducts. ClientApp reads the API base URL from `ClientApp/wwwroot/appsettings.json`.
