@@ -1,0 +1,146 @@
+@inject ProductService ProductService
+
+<section class="dashboard">
+    <div class="dashboard-header">
+        <div>
+            <p class="dashboard-kicker">Inventory overview</p>
+            <h1>Inventory dashboard</h1>
+            <p class="dashboard-subtitle">Live product data from the InventoryHub API.</p>
+        </div>
+        <button class="btn btn-primary dashboard-refresh" @onclick="RefreshProductsAsync" disabled="@isLoading">
+            Refresh inventory
+        </button>
+    </div>
+
+    @if (isLoading)
+    {
+        <div class="dashboard-state" role="status">
+            <div class="spinner-border text-primary" aria-hidden="true"></div>
+            <p>Loading inventory...</p>
+        </div>
+    }
+    else if (!string.IsNullOrWhiteSpace(errorMessage))
+    {
+        <div class="alert alert-danger dashboard-state" role="alert">
+            <h2>Unable to load inventory</h2>
+            <p>@errorMessage</p>
+            <button class="btn btn-outline-danger" @onclick="RefreshProductsAsync">Try again</button>
+        </div>
+    }
+    else if (products is null || products.Length == 0)
+    {
+        <div class="dashboard-state dashboard-empty" role="status">
+            <h2>No products available</h2>
+            <p>The API returned an empty inventory. Refresh after products are added.</p>
+        </div>
+    }
+    else
+    {
+        <div class="summary-grid" aria-label="Inventory summary">
+            <article class="summary-card">
+                <p class="summary-label">Products</p>
+                <p class="summary-value">@productCount</p>
+            </article>
+            <article class="summary-card">
+                <p class="summary-label">Total stock</p>
+                <p class="summary-value">@totalStock</p>
+            </article>
+            <article class="summary-card">
+                <p class="summary-label">Inventory value</p>
+                <p class="summary-value">@inventoryValue.ToString("N2")</p>
+            </article>
+        </div>
+
+        <div class="inventory-table table-responsive" tabindex="0" role="region" aria-label="Product inventory table">
+            <table class="table align-middle">
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Category</th>
+                        <th>Price</th>
+                        <th>Stock</th>
+                        <th>Value</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var product in products)
+                    {
+                        <tr>
+                            <td>@product.Name</td>
+                            <td>@(product.Category?.Name ?? "Uncategorized")</td>
+                            <td>@product.Price.ToString("N2")</td>
+                            <td>@product.Stock</td>
+                            <td>@((product.Price * product.Stock).ToString("N2"))</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+
+        <div class="inventory-cards" aria-label="Product inventory cards">
+            @foreach (var product in products)
+            {
+                <article class="product-card">
+                    <div class="product-card-header">
+                        <h2>@product.Name</h2>
+                        <span class="category-pill">@(product.Category?.Name ?? "Uncategorized")</span>
+                    </div>
+                    <dl>
+                        <div>
+                            <dt>Price</dt>
+                            <dd>@product.Price.ToString("N2")</dd>
+                        </div>
+                        <div>
+                            <dt>Stock</dt>
+                            <dd>@product.Stock</dd>
+                        </div>
+                        <div>
+                            <dt>Value</dt>
+                            <dd>@((product.Price * product.Stock).ToString("N2"))</dd>
+                        </div>
+                    </dl>
+                </article>
+            }
+        </div>
+    }
+</section>
+
+@code {
+    private Product[]? products;
+    private bool isLoading = true;
+    private string? errorMessage;
+
+    private int productCount => products?.Length ?? 0;
+    private int totalStock => products?.Sum(product => product.Stock) ?? 0;
+    private decimal inventoryValue => products?.Sum(product => product.Price * product.Stock) ?? 0;
+
+    protected override async Task OnInitializedAsync()
+    {
+        await LoadProductsAsync(forceRefresh: false);
+    }
+
+    private async Task RefreshProductsAsync()
+    {
+        await LoadProductsAsync(forceRefresh: true);
+    }
+
+    private async Task LoadProductsAsync(bool forceRefresh)
+    {
+        isLoading = forceRefresh || !ProductService.HasValidCache;
+        errorMessage = null;
+
+        var result = await ProductService.GetProductsAsync(forceRefresh);
+
+        if (result.IsSuccess)
+        {
+            products = result.Products;
+        }
+        else
+        {
+            products = null;
+            errorMessage = result.ErrorMessage;
+        }
+
+        isLoading = false;
+    }
+}

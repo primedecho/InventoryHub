@@ -1,5 +1,180 @@
 html, body {
-    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    font-family: 'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    background-color: #f4f7fb;
+    color: #1f2933;
+}
+
+.dashboard {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    padding-bottom: 2rem;
+}
+
+.dashboard-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 1rem;
+}
+
+.dashboard-kicker {
+    margin: 0;
+    color: #52606d;
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+.dashboard-header h1 {
+    margin: 0.2rem 0;
+    font-size: 1.9rem;
+}
+
+.dashboard-subtitle {
+    margin: 0;
+    color: #52606d;
+}
+
+.dashboard-refresh {
+    white-space: nowrap;
+}
+
+.summary-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+}
+
+.summary-card,
+.product-card,
+.dashboard-state {
+    background: #fff;
+    border: 1px solid #d9e2ec;
+    border-radius: 0.85rem;
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.05);
+}
+
+.summary-card {
+    padding: 1rem 1.15rem;
+}
+
+.summary-label {
+    margin: 0;
+    color: #52606d;
+    font-size: 0.9rem;
+}
+
+.summary-value {
+    margin: 0.35rem 0 0;
+    font-size: 1.7rem;
+    font-weight: 700;
+}
+
+.inventory-table {
+    background: #fff;
+    border: 1px solid #d9e2ec;
+    border-radius: 0.85rem;
+    overflow: hidden;
+}
+
+.inventory-table .table {
+    margin: 0;
+}
+
+.inventory-table th {
+    background: #f8fafc;
+    color: #52606d;
+    font-weight: 600;
+}
+
+.inventory-cards {
+    display: none;
+    gap: 1rem;
+}
+
+.product-card {
+    padding: 1rem;
+}
+
+.product-card-header {
+    display: flex;
+    justify-content: space-between;
+    gap: 0.75rem;
+    align-items: flex-start;
+    margin-bottom: 0.85rem;
+}
+
+.product-card h2 {
+    margin: 0;
+    font-size: 1.15rem;
+}
+
+.category-pill {
+    background: #e6eef8;
+    color: #1b4f8a;
+    border-radius: 999px;
+    padding: 0.2rem 0.65rem;
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+.product-card dl {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.75rem;
+    margin: 0;
+}
+
+.product-card dt {
+    color: #52606d;
+    font-size: 0.8rem;
+}
+
+.product-card dd {
+    margin: 0.15rem 0 0;
+    font-weight: 600;
+}
+
+.dashboard-state {
+    padding: 2rem 1.25rem;
+    text-align: center;
+}
+
+.dashboard-state h2 {
+    font-size: 1.2rem;
+}
+
+.dashboard-empty {
+    color: #52606d;
+}
+
+.top-row-label {
+    color: #52606d;
+    font-weight: 600;
+}
+
+@media (max-width: 767.98px) {
+    .dashboard-header {
+        flex-direction: column;
+    }
+
+    .dashboard-refresh {
+        width: 100%;
+    }
+
+    .summary-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .inventory-table {
+        display: none;
+    }
+
+    .inventory-cards {
+        display: grid;
+    }
 }
 
 h1:focus {

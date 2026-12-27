@@ -48,4 +48,4 @@ dotnet build ClientApp/ClientApp.csproj
 dotnet build ServerApp/ServerApp.csproj
 ```
 
-To load products in the browser, start both applications and open https://localhost:7201/fetchproducts. ClientApp reads the API base URL from `ClientApp/wwwroot/appsettings.json`.
+To load the inventory dashboard in the browser, start both applications and open https://localhost:7201 or https://localhost:7201/fetchproducts. ClientApp reads the API base URL from `ClientApp/wwwroot/appsettings.json`.
