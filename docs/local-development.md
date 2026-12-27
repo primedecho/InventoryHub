@@ -50,4 +50,4 @@ dotnet build ClientApp/ClientApp.csproj
 dotnet build ServerApp/ServerApp.csproj
 ```
 
-To load the inventory dashboard in the browser, start both applications with matching launch profiles and open https://localhost:7201, http://localhost:5201, or `/fetchproducts`. ClientApp reads the API base URLs from `ClientApp/wwwroot/appsettings.json`.
+To load the inventory dashboard in the browser, start both applications with matching launch profiles and open https://localhost:7201, http://localhost:5201, or `/fetchproducts`. ClientApp reads the API base URLs from `ClientApp/wwwroot/appsettings.json`. Project documentation for peer review is in `README.md`, `REFLECTION.md`, and `submission/Submission.md`.

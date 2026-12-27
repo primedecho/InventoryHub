@@ -45,7 +45,7 @@ Those values match the ClientApp launch profiles. Other origins do not receive a
 - The endpoint is mapped with `MapGet(ApiRoutes.ProductList, ...)`, where `ApiRoutes.ProductList` is `/api/productlist`.
 - A successful response uses `Results.Ok(products)`, which returns HTTP 200 and `application/json`.
 - Unknown routes return HTTP 404.
-- HTTPS redirection remains enabled, so HTTP requests to port 5200 redirect to HTTPS.
+- In Development, HTTP requests to port 5200 are served directly. Outside Development, HTTPS redirection remains enabled.
 - Successful product responses are cached by `ProductCacheService`. See [06-Backend-Optimization.md](06-Backend-Optimization.md).
 - Additional CRUD endpoints are not included in this stage.
 

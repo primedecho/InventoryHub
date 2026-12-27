@@ -49,8 +49,6 @@ A DTO, or data transfer object, describes the data that crosses the HTTP boundar
 
 | Project | Type | Role |
 | --- | --- | --- |
-| Project | Type | Role |
-| --- | --- | --- |
 | InventoryHub.Shared | `InventoryHub.Shared.Models.Product` | Shared API and client model |
 | InventoryHub.Shared | `InventoryHub.Shared.Models.Category` | Shared nested category model |
 
