@@ -9,3 +9,9 @@ GET {{ServerApp_HostAddress}}/api/productlist
 Accept: application/json
 
 ###
+
+# Repeat this request to observe the Development X-Cache header change from MISS to HIT.
+GET {{ServerApp_HostAddress}}/api/productlist
+Accept: application/json
+
+###

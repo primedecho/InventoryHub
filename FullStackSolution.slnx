@@ -1,4 +1,5 @@
 <Solution>
   <Project Path="ClientApp/ClientApp.csproj" />
+  <Project Path="InventoryHub.Shared/InventoryHub.Shared.csproj" />
   <Project Path="ServerApp/ServerApp.csproj" />
 </Solution>

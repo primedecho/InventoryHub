@@ -8,14 +8,16 @@ InventoryHub is a full-stack .NET application with a Blazor WebAssembly client a
 | --- | --- | --- |
 | `ClientApp` | Blazor WebAssembly | Browser client |
 | `ServerApp` | ASP.NET Core Web API (Minimal APIs) | HTTP API |
-| `FullStackSolution.slnx` | .NET solution | Contains both projects |
+| `InventoryHub.Shared` | Class library | Shared product and category models |
+| `FullStackSolution.slnx` | .NET solution | Contains the projects |
 
 ```text
 InventoryHub/
 ├── ClientApp/                 Blazor WebAssembly application
 ├── ServerApp/                 ASP.NET Core Minimal API
+├── InventoryHub.Shared/       Shared product and category models
 ├── docs/                      Project documentation
-├── FullStackSolution.slnx     Solution containing both projects
+├── FullStackSolution.slnx     Solution containing the projects
 ├── README.md
 └── .gitignore
 ```
@@ -74,7 +76,7 @@ dotnet run --project ServerApp --launch-profile https
 
 The product list is available at https://localhost:7200/api/productlist. See [docs/01-Backend-API.md](docs/01-Backend-API.md).
 
-With both applications running, open https://localhost:7201/fetchproducts to view the inventory retrieved from the API. See [docs/02-Frontend-Integration.md](docs/02-Frontend-Integration.md), [docs/03-Integration-Debugging.md](docs/03-Integration-Debugging.md), [docs/04-JSON-Structures.md](docs/04-JSON-Structures.md), and [docs/05-Frontend-Optimization.md](docs/05-Frontend-Optimization.md).
+With both applications running, open https://localhost:7201/fetchproducts to view the inventory retrieved from the API. See [docs/02-Frontend-Integration.md](docs/02-Frontend-Integration.md), [docs/03-Integration-Debugging.md](docs/03-Integration-Debugging.md), [docs/04-JSON-Structures.md](docs/04-JSON-Structures.md), [docs/05-Frontend-Optimization.md](docs/05-Frontend-Optimization.md), and [docs/06-Backend-Optimization.md](docs/06-Backend-Optimization.md).
 
 HTTP-only profiles are also available: `--launch-profile http`.
 
@@ -88,5 +90,7 @@ HTTP-only profiles are also available: `--launch-profile http`.
 - ClientApp product listing at `/fetchproducts`
 - Nested category objects in the product JSON response
 - Cached product retrieval through `ProductService`
+- Server-side `IMemoryCache` for successful product responses
+- Shared product and category models
 
 Persistence and additional product operations will be added in later stages.

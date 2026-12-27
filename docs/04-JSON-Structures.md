@@ -49,12 +49,12 @@ A DTO, or data transfer object, describes the data that crosses the HTTP boundar
 
 | Project | Type | Role |
 | --- | --- | --- |
-| ServerApp | `ServerApp.Models.Product` | API response model |
-| ServerApp | `ServerApp.Models.Category` | Nested category model |
-| ClientApp | `ClientApp.Models.Product` | Deserialization target |
-| ClientApp | `ClientApp.Models.Category` | Nested category target |
+| Project | Type | Role |
+| --- | --- | --- |
+| InventoryHub.Shared | `InventoryHub.Shared.Models.Product` | Shared API and client model |
+| InventoryHub.Shared | `InventoryHub.Shared.Models.Category` | Shared nested category model |
 
-ServerApp uses records because the in-memory catalog is created once and returned as-is. ClientApp uses classes with settable properties so `System.Text.Json` can populate them during deserialization.
+Both applications use the same records so the JSON contract is defined once. `System.Text.Json` can serialize and deserialize those records.
 
 ## Serialization
 
@@ -70,7 +70,7 @@ Numeric values stay JSON numbers. `price` is a decimal in C# and appears as `120
 
 ## Deserialization
 
-Deserialization converts JSON back into C# objects. `FetchProducts.razor` calls:
+Deserialization converts JSON back into C# objects. `ProductService` calls:
 
 ```csharp
 products = await response.Content.ReadFromJsonAsync<Product[]>(JsonOptions);

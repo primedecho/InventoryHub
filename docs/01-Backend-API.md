@@ -22,18 +22,18 @@ JSON property names use the ASP.NET Core camelCase default. See [04-JSON-Structu
 
 ## Sample data
 
-The in-memory catalog is defined in `ServerApp/Program.cs`:
+The in-memory catalog is defined in `ServerApp/Services/ProductCatalog.cs`:
 
 | Id | Name | Price | Stock | Category |
 | --- | --- | --- | --- | --- |
 | 1 | Laptop | 1200.50 | 25 | 101 Electronics |
 | 2 | Headphones | 50.00 | 100 | 102 Accessories |
 
-`Price` uses `decimal` in `ServerApp/Models/Product.cs`.
+`Price` uses `decimal` in `InventoryHub.Shared/Models/Product.cs`.
 
 ## CORS
 
-Browser requests from ClientApp are allowed through a named CORS policy. The permitted development origins are configured in `ServerApp/appsettings.json` and `ServerApp/appsettings.Development.json`:
+Browser requests from ClientApp are allowed through a named CORS policy. The permitted development origins are configured in `ServerApp/appsettings.json`:
 
 - `https://localhost:7201`
 - `http://localhost:5201`
@@ -46,7 +46,8 @@ Those values match the ClientApp launch profiles. Other origins do not receive a
 - A successful response uses `Results.Ok(products)`, which returns HTTP 200 and `application/json`.
 - Unknown routes return HTTP 404.
 - HTTPS redirection remains enabled, so HTTP requests to port 5200 redirect to HTTPS.
-- Caching and additional CRUD endpoints are not included in this stage.
+- Successful product responses are cached by `ProductCacheService`. See [06-Backend-Optimization.md](06-Backend-Optimization.md).
+- Additional CRUD endpoints are not included in this stage.
 
 ## Local testing
 

@@ -1,3 +1,3 @@
-namespace ServerApp.Models;
+namespace InventoryHub.Shared.Models;
 
 public sealed record Category(int Id, string Name);

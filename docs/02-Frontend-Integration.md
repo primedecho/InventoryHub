@@ -59,7 +59,7 @@ A successful response body is JSON. `ReadFromJsonAsync<Product[]>()` converts th
 products = await response.Content.ReadFromJsonAsync<Product[]>();
 ```
 
-The client model lives in `ClientApp/Models/Product.cs` and matches the API fields:
+The shared model lives in `InventoryHub.Shared/Models/Product.cs` and matches the API fields:
 
 - `Id`
 - `Name`
