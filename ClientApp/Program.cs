@@ -13,10 +13,13 @@ builder.Services.AddScoped(sp => new HttpClient
     BaseAddress = new Uri(builder.HostEnvironment.BaseAddress)
 });
 
-var apiBaseUrl = builder.Configuration["ApiBaseUrl"];
+var clientUsesHttps = builder.HostEnvironment.BaseAddress.StartsWith("https://", StringComparison.OrdinalIgnoreCase);
+var apiBaseUrl = clientUsesHttps
+    ? builder.Configuration["ApiBaseUrl"]
+    : builder.Configuration["ApiBaseUrlHttp"] ?? builder.Configuration["ApiBaseUrl"];
 if (string.IsNullOrWhiteSpace(apiBaseUrl))
 {
-    throw new InvalidOperationException("ApiBaseUrl is missing from application settings.");
+    throw new InvalidOperationException("The product API base URL is missing from application settings.");
 }
 
 builder.Services.AddHttpClient("InventoryApi", client =>

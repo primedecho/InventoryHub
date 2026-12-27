@@ -76,9 +76,9 @@ dotnet run --project ServerApp --launch-profile https
 
 The product list is available at https://localhost:7200/api/productlist. See [docs/01-Backend-API.md](docs/01-Backend-API.md).
 
-With both applications running, open https://localhost:7201 or https://localhost:7201/fetchproducts to view the inventory dashboard. See [docs/02-Frontend-Integration.md](docs/02-Frontend-Integration.md), [docs/03-Integration-Debugging.md](docs/03-Integration-Debugging.md), [docs/04-JSON-Structures.md](docs/04-JSON-Structures.md), [docs/05-Frontend-Optimization.md](docs/05-Frontend-Optimization.md), [docs/06-Backend-Optimization.md](docs/06-Backend-Optimization.md), and [docs/07-Dashboard.md](docs/07-Dashboard.md).
+With both applications running, open https://localhost:7201 or https://localhost:7201/fetchproducts to view the inventory dashboard. See [docs/02-Frontend-Integration.md](docs/02-Frontend-Integration.md), [docs/03-Integration-Debugging.md](docs/03-Integration-Debugging.md), [docs/04-JSON-Structures.md](docs/04-JSON-Structures.md), [docs/05-Frontend-Optimization.md](docs/05-Frontend-Optimization.md), [docs/06-Backend-Optimization.md](docs/06-Backend-Optimization.md), [docs/07-Dashboard.md](docs/07-Dashboard.md), and [docs/07-Final-Testing.md](docs/07-Final-Testing.md).
 
-HTTP-only profiles are also available: `--launch-profile http`.
+HTTP-only profiles are also available: `--launch-profile http`. Use matching profiles when running the applications together. ClientApp calls `https://localhost:7200` from the HTTPS profile and `http://localhost:5200` from the HTTP profile. In Development, ServerApp keeps the HTTP product endpoint available even when the HTTPS profile is used.
 
 ## Current scope
 

@@ -35,7 +35,11 @@ if (app.Environment.IsDevelopment())
     app.MapOpenApi();
 }
 
-app.UseHttpsRedirection();
+if (!app.Environment.IsDevelopment())
+{
+    app.UseHttpsRedirection();
+}
+
 app.UseCors("ClientApp");
 
 app.MapGet(ApiRoutes.ProductList, (ProductCacheService productCache, HttpContext httpContext, IHostEnvironment environment) =>

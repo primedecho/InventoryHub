@@ -38,6 +38,8 @@ dotnet run --project ClientApp --launch-profile http
 dotnet run --project ServerApp --launch-profile http
 ```
 
+Use matching profiles when running both applications together. From the HTTP ClientApp origin, the dashboard calls `http://localhost:5200`. From the HTTPS ClientApp origin, it calls `https://localhost:7200`. In Development, ServerApp does not redirect HTTP API requests to HTTPS, so the HTTP endpoint stays available when the HTTPS profile is also listening.
+
 The ServerApp product endpoint is available at http://localhost:5200/api/productlist and https://localhost:7200/api/productlist.
 
 ## Build
@@ -48,4 +50,4 @@ dotnet build ClientApp/ClientApp.csproj
 dotnet build ServerApp/ServerApp.csproj
 ```
 
-To load the inventory dashboard in the browser, start both applications and open https://localhost:7201 or https://localhost:7201/fetchproducts. ClientApp reads the API base URL from `ClientApp/wwwroot/appsettings.json`.
+To load the inventory dashboard in the browser, start both applications with matching launch profiles and open https://localhost:7201, http://localhost:5201, or `/fetchproducts`. ClientApp reads the API base URLs from `ClientApp/wwwroot/appsettings.json`.
