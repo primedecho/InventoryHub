@@ -74,7 +74,7 @@ dotnet run --project ServerApp --launch-profile https
 
 The product list is available at https://localhost:7200/api/productlist. See [docs/01-Backend-API.md](docs/01-Backend-API.md).
 
-With both applications running, open https://localhost:7201/fetchproducts to view the inventory retrieved from the API. See [docs/02-Frontend-Integration.md](docs/02-Frontend-Integration.md) and [docs/03-Integration-Debugging.md](docs/03-Integration-Debugging.md).
+With both applications running, open https://localhost:7201/fetchproducts to view the inventory retrieved from the API. See [docs/02-Frontend-Integration.md](docs/02-Frontend-Integration.md), [docs/03-Integration-Debugging.md](docs/03-Integration-Debugging.md), and [docs/04-JSON-Structures.md](docs/04-JSON-Structures.md).
 
 HTTP-only profiles are also available: `--launch-profile http`.
 
@@ -86,5 +86,6 @@ HTTP-only profiles are also available: `--launch-profile http`.
 - In-memory `GET /api/productlist` endpoint
 - CORS for the configured ClientApp development origins
 - ClientApp product listing at `/fetchproducts`
+- Nested category objects in the product JSON response
 
 Persistence, additional product operations, and caching will be added in later stages.

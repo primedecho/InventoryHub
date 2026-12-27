@@ -31,6 +31,7 @@ else
             <thead>
                 <tr>
                     <th>Name</th>
+                    <th>Category</th>
                     <th>Price</th>
                     <th>Stock</th>
                 </tr>
@@ -40,6 +41,7 @@ else
                 {
                     <tr>
                         <td>@product.Name</td>
+                        <td>@(product.Category?.Name ?? "Uncategorized")</td>
                         <td>@product.Price.ToString("0.00")</td>
                         <td>@product.Stock</td>
                     </tr>

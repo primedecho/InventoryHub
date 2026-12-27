@@ -1,6 +1,6 @@
 # Frontend integration
 
-ClientApp now retrieves product data from ServerApp and displays it on the Products page at `/fetchproducts`. Category objects and caching are not included in this stage.
+ClientApp retrieves product data from ServerApp and displays it on the Products page at `/fetchproducts`. Each product includes a nested category. Caching is not included.
 
 ## Data flow
 
@@ -11,7 +11,7 @@ Browser
         ├── Creates the named InventoryApi HttpClient
         ├── GET https://localhost:7200/api/productlist
         ├── Deserializes JSON into Product[]
-        └── Renders name, price, and stock
+        └── Renders name, category, price, and stock
               ▲
               │ CORS allows https://localhost:7201 and http://localhost:5201
               │
@@ -65,15 +65,16 @@ The client model lives in `ClientApp/Models/Product.cs` and matches the API fiel
 - `Name`
 - `Price` (`decimal`)
 - `Stock`
+- `Category` (`Id`, `Name`)
 
-ASP.NET Core JSON uses camelCase names such as `name` and `price`. The deserializer maps those names onto the C# properties.
+ASP.NET Core JSON uses camelCase names such as `name` and `price`. The nested `category` object maps onto `Product.Category`.
 
 ## Page states
 
 | State | What the user sees |
 | --- | --- |
 | Loading | `Loading products...` |
-| Success | A table of product names, prices, and stock quantities |
+| Success | A table of product names, categories, prices, and stock quantities |
 | Empty inventory | `No products are currently available.` |
 | Failed HTTP response | An error that includes the status code |
 | Timeout | A timeout message asking the user to try again |
@@ -101,6 +102,6 @@ Both applications were started together with the HTTPS launch profiles on 27 Dec
 | --- | --- |
 | Products navigation link | Opened `/fetchproducts` |
 | API request | ClientApp called `GET https://localhost:7200/api/productlist` |
-| Displayed products | Laptop, price 1200.50, stock 25; Headphones, price 50.00, stock 100 |
+| Displayed products | Laptop, price 1200.50, stock 25; Headphones, price 50.00, stock 100. Category display was added in Activity 3. |
 | ServerApp stopped | Products page showed the unavailable-server message |
 | ServerApp restarted | Product table loaded again |

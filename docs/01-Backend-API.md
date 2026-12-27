@@ -16,17 +16,18 @@ Each product contains:
 | `name` | string | Product name |
 | `price` | decimal | Monetary value |
 | `stock` | integer | Units currently available |
+| `category` | object | Nested category with `id` and `name` |
 
-JSON property names use the ASP.NET Core camelCase default.
+JSON property names use the ASP.NET Core camelCase default. See [04-JSON-Structures.md](04-JSON-Structures.md).
 
 ## Sample data
 
 The in-memory catalog is defined in `ServerApp/Program.cs`:
 
-| Id | Name | Price | Stock |
-| --- | --- | --- | --- |
-| 1 | Laptop | 1200.50 | 25 |
-| 2 | Headphones | 50.00 | 100 |
+| Id | Name | Price | Stock | Category |
+| --- | --- | --- | --- | --- |
+| 1 | Laptop | 1200.50 | 25 | 101 Electronics |
+| 2 | Headphones | 50.00 | 100 | 102 Accessories |
 
 `Price` uses `decimal` in `ServerApp/Models/Product.cs`.
 
@@ -45,7 +46,7 @@ Those values match the ClientApp launch profiles. Other origins do not receive a
 - A successful response uses `Results.Ok(products)`, which returns HTTP 200 and `application/json`.
 - Unknown routes return HTTP 404.
 - HTTPS redirection remains enabled, so HTTP requests to port 5200 redirect to HTTPS.
-- Nested categories, caching, and additional CRUD endpoints are not included in this stage.
+- Caching and additional CRUD endpoints are not included in this stage.
 
 ## Local testing
 
@@ -69,10 +70,10 @@ ServerApp was started independently with the HTTPS launch profile and tested on 
 | --- | --- |
 | `GET https://localhost:7200/api/productlist` | `200 OK` |
 | `Content-Type` | `application/json; charset=utf-8` |
-| Response body | `[{"id":1,"name":"Laptop","price":1200.50,"stock":25},{"id":2,"name":"Headphones","price":50.00,"stock":100}]` |
+| Response body | `[{"id":1,"name":"Laptop","price":1200.50,"stock":25,"category":{"id":101,"name":"Electronics"}},{"id":2,"name":"Headphones","price":50.00,"stock":100,"category":{"id":102,"name":"Accessories"}}]` |
 | JSON parse | Succeeded; array length 2 |
-| Laptop values | Id 1, price 1200.50, stock 25 |
-| Headphones values | Id 2, price 50.00, stock 100 |
+| Laptop values | Id 1, price 1200.50, stock 25, category 101 Electronics |
+| Headphones values | Id 2, price 50.00, stock 100, category 102 Accessories |
 | HTTP request with redirect follow | `200 OK` with the same JSON body |
 | CORS request from `https://localhost:7201` | `Access-Control-Allow-Origin: https://localhost:7201` |
 | CORS request from `http://localhost:5201` | `Access-Control-Allow-Origin: http://localhost:5201` |
