@@ -1,6 +1,6 @@
 # Frontend integration
 
-ClientApp retrieves product data from ServerApp and displays it on the Products page at `/fetchproducts`. Each product includes a nested category. Caching is not included.
+ClientApp retrieves product data from ServerApp and displays it on the Products page at `/fetchproducts`. Each product includes a nested category. Product retrieval and caching are handled by `ProductService`; see [05-Frontend-Optimization.md](05-Frontend-Optimization.md).
 
 ## Data flow
 
@@ -39,7 +39,7 @@ The API base URL comes from application settings:
 
 That value is stored in `ClientApp/wwwroot/appsettings.json` and `ClientApp/wwwroot/appsettings.Development.json`.
 
-`FetchProducts.razor` asks dependency injection for `IHttpClientFactory`, then creates the `InventoryApi` client. The component does not hard-code the server address.
+`ProductService` asks dependency injection for `IHttpClientFactory`, then creates the `InventoryApi` client. The Products page does not hard-code the server address.
 
 ## Asynchronous requests
 

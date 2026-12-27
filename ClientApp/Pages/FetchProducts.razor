@@ -1,12 +1,15 @@
 @page "/fetchproducts"
-@inject IHttpClientFactory HttpClientFactory
-@inject IConfiguration Configuration
+@inject ProductService ProductService
 
 <PageTitle>Products</PageTitle>
 
 <h1>Products</h1>
 
 <p>This page loads inventory data from the ServerApp product API.</p>
+
+<p>
+    <button class="btn btn-primary" @onclick="RefreshProductsAsync" disabled="@isLoading">Refresh</button>
+</p>
 
 @if (isLoading)
 {
@@ -52,63 +55,37 @@ else
 }
 
 @code {
-    private static readonly JsonSerializerOptions JsonOptions = new(JsonSerializerDefaults.Web)
-    {
-        PropertyNameCaseInsensitive = true
-    };
-
     private Product[]? products;
     private bool isLoading = true;
     private string? errorMessage;
 
     protected override async Task OnInitializedAsync()
     {
-        var httpClient = HttpClientFactory.CreateClient("InventoryApi");
-        var productListRoute = Configuration["ProductListRoute"];
+        await LoadProductsAsync(forceRefresh: false);
+    }
 
-        if (string.IsNullOrWhiteSpace(productListRoute))
+    private async Task RefreshProductsAsync()
+    {
+        await LoadProductsAsync(forceRefresh: true);
+    }
+
+    private async Task LoadProductsAsync(bool forceRefresh)
+    {
+        isLoading = forceRefresh || !ProductService.HasValidCache;
+        errorMessage = null;
+
+        var result = await ProductService.GetProductsAsync(forceRefresh);
+
+        if (result.IsSuccess)
         {
-            errorMessage = "The product API route is missing from application settings.";
-            isLoading = false;
-            return;
+            products = result.Products;
+        }
+        else
+        {
+            products = null;
+            errorMessage = result.ErrorMessage;
         }
 
-        try
-        {
-            using var response = await httpClient.GetAsync(productListRoute);
-
-            if (!response.IsSuccessStatusCode)
-            {
-                errorMessage = $"The product API returned an error ({(int)response.StatusCode}). Please try again later.";
-                return;
-            }
-
-            products = await response.Content.ReadFromJsonAsync<Product[]>(JsonOptions);
-
-            if (products is null)
-            {
-                errorMessage = "The product API returned data that could not be read.";
-            }
-        }
-        catch (TaskCanceledException)
-        {
-            errorMessage = "The product request timed out. Please check your connection and try again.";
-        }
-        catch (HttpRequestException)
-        {
-            errorMessage = "The product API is unavailable. Make sure ServerApp is running and try again.";
-        }
-        catch (JsonException)
-        {
-            errorMessage = "The product API returned data that could not be read.";
-        }
-        catch (NotSupportedException)
-        {
-            errorMessage = "The product API returned data that could not be read.";
-        }
-        finally
-        {
-            isLoading = false;
-        }
+        isLoading = false;
     }
 }
