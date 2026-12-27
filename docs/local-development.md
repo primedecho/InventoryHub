@@ -38,7 +38,7 @@ dotnet run --project ClientApp --launch-profile http
 dotnet run --project ServerApp --launch-profile http
 ```
 
-The ServerApp sample endpoint is available at http://localhost:5200/weatherforecast and https://localhost:7200/weatherforecast.
+The ServerApp product endpoint is available at http://localhost:5200/api/products and https://localhost:7200/api/products.
 
 ## Build
 

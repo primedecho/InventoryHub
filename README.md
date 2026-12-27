@@ -1,6 +1,6 @@
 # InventoryHub
 
-InventoryHub is a full-stack .NET foundation with a Blazor WebAssembly client and an ASP.NET Core Minimal API server. This repository currently contains the solution structure, local development configuration, and default project templates only. Inventory features and client-to-API integration are not implemented yet.
+InventoryHub is a full-stack .NET application with a Blazor WebAssembly client and an ASP.NET Core Minimal API server. The server currently exposes an in-memory product list. Client-to-API integration is not implemented yet.
 
 ## Solution contents
 
@@ -72,7 +72,7 @@ ServerApp:
 dotnet run --project ServerApp --launch-profile https
 ```
 
-The template weather endpoint is available at https://localhost:7200/weatherforecast.
+The product list is available at https://localhost:7200/api/products. See [docs/01-Backend-API.md](docs/01-Backend-API.md).
 
 HTTP-only profiles are also available: `--launch-profile http`.
 
@@ -81,6 +81,7 @@ HTTP-only profiles are also available: `--launch-profile http`.
 - Independent ClientApp and ServerApp projects
 - Shared solution file
 - Predictable local URLs
-- Default template pages and sample API endpoint
+- In-memory `GET /api/products` endpoint
+- CORS for the configured ClientApp development origins
 
-Inventory management, persistence, and ClientApp-to-ServerApp API calls will be added in later stages.
+Persistence, additional product operations, and ClientApp-to-ServerApp API calls will be added in later stages.
